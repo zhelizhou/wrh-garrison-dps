@@ -235,10 +235,10 @@ footer nav{display:flex;gap:5px 12px;align-content:start;flex-wrap:wrap}
           <button type="button" class="quiet" data-fps="20">Boss · 20 帧/s</button>
           <button type="button" class="quiet" data-fps="30">常规 · 30 帧/s</button>
         </div>
-        <div class="mainOutput"><div id="rateLabel">限伤后技能期 DPS</div><strong id="mainRate" aria-live="polite">—</strong><span class="unit">伤害 / 秒</span></div>
+        <div class="mainOutput"><div id="rateLabel">限伤后技能期 DPS</div><strong id="mainRate" aria-live="polite">—</strong><span class="unit">伤害 / 游戏秒</span></div>
         <div id="comparison" hidden></div>
         <div class="metrics outputMetrics">
-          <div><span id="durationLabel">技能时长</span><b id="outputDuration">—</b></div>
+          <div><span id="durationLabel">技能时长（游戏时间）</span><b id="outputDuration">—</b><span id="wallDuration" hidden></span></div>
           <div id="damageMetric"><span id="damageLabel">单次技能总伤害</span><b id="skillDamage">—</b></div>
         </div>
       </article>
@@ -264,13 +264,14 @@ footer nav{display:flex;gap:5px 12px;align-content:start;flex-wrap:wrap}
     </aside>
   </div>
   <footer id="sources">
-    <div><h2>数据与口径</h2><p><span id="catalogCounts"></span>。客户端赛季表 <strong>V3_1_1</strong>，核对于 2026-12-07。所有技能均可直接选择。标有「近似」的技能按可确认的单体成分估算，缺少可靠换算参数时显示普攻期望。模组计入面板属性及已建模的天赋。</p><p>按零防御、零法抗、零元素抗性的单体木桩估算，自持有攻击力加成固定为 +10%。谢拉格按全程寒冷，其他盟约的可持续增伤按有利条件估算。Boss 回合按游戏内 20 逻辑帧/秒，常规与训练按 30 帧/秒。出手间隔按逻辑帧取整，并应用已核对的动画或固定节奏。随机伤害按期望值结算。元素损伤累积单独显示。</p><p>技能期 DPS 取技能生效期间的平均伤害。强力击取一次强化攻击对应的出手间隔。阻回会暂停技力自然恢复并挡住普通充能，影响下一次技能就绪。</p><p>魔王 S2 按精锐 Rank 7 的鼓舞系数结算，默认攻击力取精英二 Lv.60、默认三级模组与自持有加成。焰影苇草 S3 按灼痕持续覆盖木桩，法术脆弱计入单段限伤。看板统计主 C 的伤害与支援带来的变化。</p></div>
+    <div><h2>数据与口径</h2><p><span id="catalogCounts"></span>。客户端赛季表 <strong>V3_1_1</strong>，核对于 2026-12-07。所有技能均可直接选择。标有「近似」的技能按可确认的单体成分估算，缺少可靠换算参数时显示普攻期望。模组计入面板属性及已建模的天赋。</p><p>按零防御、零法抗、零元素抗性的单体木桩估算，自持有攻击力加成固定为 +10%。谢拉格按全程寒冷，其他盟约的可持续增伤按有利条件估算。Boss 回合按每游戏秒 20 逻辑帧，常规与训练按 30 帧。出手间隔按逻辑帧取整，并应用已核对的动画或固定节奏。随机伤害按期望值结算。元素损伤累积单独显示。</p><p>伤害和技能时长以游戏时间计。非训练的自动战斗通常以 2 倍速运行，Boss 回合再按 1.5 倍加速，实战耗时分别按约 2 倍速和 3 倍速换算。强力击取一次强化攻击对应的出手间隔。阻回会暂停技力自然恢复并挡住普通充能，影响下一次技能就绪。</p><p>魔王 S2 按精锐 Rank 7 的鼓舞系数结算，默认攻击力取精英二 Lv.60、默认三级模组与自持有加成。焰影苇草 S3 按灼痕持续覆盖木桩，法术脆弱计入单段限伤。看板统计主 C 的伤害与支援带来的变化。</p></div>
     <nav aria-label="数据来源">
       <a href="https://ak.hypergryph.com/news/6239" target="_blank" rel="noopener">鹰角 12 月 2 日公告 ↗</a>
       <a href="https://torappu.prts.wiki/gamedata/latest/excel/activity_table.json" target="_blank" rel="noopener">Torappu 客户端活动表 ↗</a>
       <a href="https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/盟约报告" target="_blank" rel="noopener">PRTS 盟约报告 ↗</a>
       <a href="https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/装备数据库" target="_blank" rel="noopener">PRTS 装备数据库 ↗</a>
       <a href="https://prts.wiki/w/卫戍协议/作战机制/Sandbox" target="_blank" rel="noopener">PRTS 卫戍协议逻辑帧 ↗</a>
+      <a href="https://wiki.biligame.com/arknights/卫戍协议·规程·序列I#作战期" target="_blank" rel="noopener">BWiki 自动战斗倍速 ↗</a>
       <a href="https://prts.wiki/w/游戏数据基础" target="_blank" rel="noopener">PRTS 伤害与攻击间隔 ↗</a>
       <a href="https://prts.wiki/w/技能#技力需求" target="_blank" rel="noopener">PRTS 技力与阻回 ↗</a>
       <a href="https://prts.wiki/w/铁钳号·原型机" target="_blank" rel="noopener">PRTS 白铁炮台 ↗</a>
@@ -907,7 +908,8 @@ function erosionAmmo(out,active,lockFrames,fps) {
   ledger.peak=Math.max(ledger.peak,breakDamage);
   out.duration=lastShot/fps;
   const damageWindow=(lastShot+element.shellCount*interval)/fps;
-  out.element={kind:'侵蚀',bursts:breaks.length,first:firstBreak/fps,ammo:shells.length,damageWindow};
+  out.element={kind:'侵蚀',bursts:breaks.length,first:firstBreak/fps,ammo:shells.length,damageWindow,
+               attacksToBreak:attackCount,breakInterval:breakGap/fps};
   applyElementOutput(out,ledger,damageWindow);
   out.notes.push('普攻积累侵蚀，爆条后发射舰炮才扣弹。每发舰炮计三次物理和元素落点，DPS 统计到最后一次炮击落地。');
 }
@@ -1343,8 +1345,11 @@ function paint(out) {
   show('limitState',out.zeroed>0?'已触发限伤':'无超限伤害');
   $('limitCard').dataset.excess=String(out.zeroed>0);
   show('mainRate',formatted(out.dps));
-  show('durationLabel',strongAttack?'强化攻击出手间隔':out.spec?'技能时长':'普攻出手间隔');
+  show('durationLabel',strongAttack?'强化攻击出手间隔':out.spec?'技能时长（游戏时间）':'普攻出手间隔');
   show('outputDuration',permanent?'常驻':out.element?.staysActive?'弹药未耗尽':formatted(out.duration??stat.gap,3)+' s');
+  const battleSpeed=state.fps===BOSS_FPS?3:2;
+  $('wallDuration').hidden=out.duration===null;
+  if(out.duration!==null) show('wallDuration','实战约 '+formatted(out.duration/battleSpeed,2)+' 秒 · '+battleSpeed+'×');
   $('damageMetric').hidden=Boolean(permanent || out.element?.staysActive);
   show('damageLabel',strongAttack?'单次强化攻击伤害':out.spec?'单次技能总伤害':'单次普攻伤害');
   show('skillDamage',formatted(out.spec?out.skillDamage:total(out.normal.damage)));
@@ -1368,11 +1373,13 @@ function paint(out) {
   } else facts.push(['普攻出手间隔',formatted(stat.gap,3)+' s · '+stat.timing.frames+' 帧']);
   facts.push(['间隔口径',stat.timing.source]);
   if(out.element) {
-    const {kind,bursts,first,ammo,refilled,damageWindow,lock,erosionRecovery}=out.element;
+    const {kind,bursts,first,ammo,refilled,damageWindow,lock,erosionRecovery,attacksToBreak,breakInterval}=out.element;
     facts.push([kind+'爆发次数',formatted(bursts)+' 次']);
     if(first!=null) facts.push(['首次'+kind+'爆发',formatted(first,2)+' s']);
     if(bursts>0) facts.push([kind+'爆发恢复',formatted(lock,2)+' s']);
     if(erosionRecovery!=null) facts.push(['阿戈尔 · 侵蚀恢复速度','+'+formatted(erosionRecovery*100,2)+'%']);
+    if(attacksToBreak!=null) facts.push(['重新打满侵蚀条',formatted(attacksToBreak)+' 次攻击']);
+    if(breakInterval!=null) facts.push(['同一木桩两次爆发间隔',formatted(breakInterval,2)+' s']);
     facts.push(['消耗弹药',formatted(ammo)+' 发']);
     if(refilled!=null) facts.push(['灼燃补回弹药',formatted(refilled)+' 发']);
     if(damageWindow) facts.push(['伤害统计窗口（含炮击）',formatted(damageWindow,2)+' s']);
